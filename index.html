@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Invoice Generator</h1>
+            <p class="subtitle">Create and download professional invoices for free</p>
+        </header>
+
+        <div class="layout">
+            <!-- Editor Panel -->
+            <div class="editor">
+                <section class="card">
+                    <h2>Business Details</h2>
+                    <div class="form-group">
+                        <label for="bizName">Business Name</label>
+                        <input type="text" id="bizName" placeholder="Your Business Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="bizAddress">Address</label>
+                        <textarea id="bizAddress" rows="2" placeholder="123 Main St, City, State 12345"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bizEmail">Email</label>
+                        <input type="email" id="bizEmail" placeholder="you@business.com">
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Client Details</h2>
+                    <div class="form-group">
+                        <label for="clientName">Client Name</label>
+                        <input type="text" id="clientName" placeholder="Client Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="clientAddress">Address</label>
+                        <textarea id="clientAddress" rows="2" placeholder="456 Oak Ave, City, State 67890"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Email</label>
+                        <input type="email" id="clientEmail" placeholder="client@company.com">
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Invoice Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="invoiceNum">Invoice #</label>
+                            <input type="text" id="invoiceNum" placeholder="INV-001">
+                        </div>
+                        <div class="form-group">
+                            <label for="invoiceDate">Date</label>
+                            <input type="date" id="invoiceDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Line Items</h2>
+                    <div class="line-items-header">
+                        <span class="col-desc">Description</span>
+                        <span class="col-qty">Qty</span>
+                        <span class="col-rate">Rate</span>
+                        <span class="col-amount">Amount</span>
+                        <span class="col-action"></span>
+                    </div>
+                    <div id="lineItems"></div>
+                    <button class="btn btn-secondary" id="addItemBtn">+ Add Item</button>
+                </section>
+
+                <section class="card">
+                    <h2>Tax</h2>
+                    <div class="form-group">
+                        <label for="taxRate">Tax Rate (%)</label>
+                        <input type="number" id="taxRate" value="0" min="0" max="100" step="0.01">
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button class="btn btn-primary" id="downloadBtn">Download PDF</button>
+                </div>
+            </div>
+
+            <!-- Invoice Preview -->
+            <div class="preview-wrapper">
+                <h2 class="preview-title">Preview</h2>
+                <div class="preview-container">
+                    <div id="invoicePreview" class="invoice">
+                        <div class="invoice-header">
+                            <div class="invoice-brand">
+                                <h2 id="prevBizName">Your Business Name</h2>
+                                <p id="prevBizAddress">123 Main St, City, State 12345</p>
+                                <p id="prevBizEmail">you@business.com</p>
+                            </div>
+                            <div class="invoice-title">
+                                <h1>INVOICE</h1>
+                                <table class="invoice-meta">
+                                    <tr>
+                                        <td>Invoice #:</td>
+                                        <td id="prevInvoiceNum">INV-001</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date:</td>
+                                        <td id="prevDate">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Due Date:</td>
+                                        <td id="prevDueDate">-</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="invoice-client">
+                            <h3>Bill To:</h3>
+                            <p id="prevClientName">Client Name</p>
+                            <p id="prevClientAddress">456 Oak Ave, City, State 67890</p>
+                            <p id="prevClientEmail">client@company.com</p>
+                        </div>
+
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Qty</th>
+                                    <th>Rate</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prevItems">
+                                <tr>
+                                    <td colspan="4" class="empty-row">No items added</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="invoice-totals">
+                            <div class="totals-row">
+                                <span>Subtotal:</span>
+                                <span id="prevSubtotal">$0.00</span>
+                            </div>
+                            <div class="totals-row">
+                                <span>Tax (<span id="prevTaxRate">0</span>%):</span>
+                                <span id="prevTax">$0.00</span>
+                            </div>
+                            <div class="totals-row total">
+                                <span>Total:</span>
+                                <span id="prevTotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
